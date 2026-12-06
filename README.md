@@ -4,11 +4,13 @@
 
 Anchor-Segment Consolidation (ASC) compresses visual and audio tokens in Omni models to reduce the cost of long-video understanding. Cross-Modal Anchor Binding uses audio and visual saliency to determine video segment boundaries. ASC-ViT keeps anchor frames, applies Integrate-and-Trigger Pruning to non-anchor patches **before the vision encoder**, and jointly encodes the surviving patches within each segment. The audio stream is consolidated around its own salient token anchors.
 
+![ASC framework overview showing pre-ViT patch pruning, segment-wide encoding, and audio token consolidation](assets/asc-framework.png)
+
 ## ⚡ Results
 
-Paper results at **50% visual and 50% audio token retention**, compared with the matched Full Tokens baseline. Latency was measured on a single NVIDIA H200 (141 GB).
+ASC retains **50% of visual tokens and 50% of audio tokens** in this comparison with the matched Full Tokens baseline. Latency was measured on a single NVIDIA H200 (141 GB).
 
-| Backbone | Mean benchmark score ↑ | ViT latency ↓ | GPU-only total TTFT ↓ | GPU-only speedup ↑ |
+| Backbone | Mean benchmark<br>score ↑ | ViT latency ↓ | GPU-only total TTFT ↓ | GPU-only<br>speedup ↑ |
 | --- | ---: | ---: | ---: | ---: |
 | Qwen2.5-Omni-7B | 51.3 → **51.7** | 939 → **423 ms** | 2,561 → **1,182 ms** | **2.17×** |
 | Qwen3-Omni-30B-A3B | 56.3 → **56.4** | 318 → **174 ms** | 1,650 → **750 ms** | **2.20×** |
