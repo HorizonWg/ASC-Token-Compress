@@ -1,0 +1,6 @@
+torch>=2.5
+torchvision
+transformers==5.12.1
+safetensors>=0.4
+huggingface-hub
+numpy
